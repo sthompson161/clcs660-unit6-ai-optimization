@@ -4,7 +4,7 @@ optimizer = boto3.client("compute-optimizer")
 sns = boto3.client("sns")
 
 def lambda_handler(event, context):
-  response = optimizer.get_ec2_instance_recommendation()
+  response = optimizer.get_ec2_instance_recommendations()
   for instance in response["instanceRecommendations"]:
       instance_id = instance["instanceArn"].split("/")[-1]
     if instance["finding"] == "OVER_PROVISIONED":
